@@ -1790,6 +1790,72 @@ cuda_fn mc<T> hull(mc<T> a, mc<T> b)
                .box = hull(a.box, b.box) } };
 }
 
+//
+// Utility functions
+//
+
+template<typename T>
+cuda_fn bool empty(mc<T> x)
+{
+    return empty(x.box);
+}
+
+template<typename T>
+cuda_fn bool just_zero(mc<T> x)
+{
+    return just_zero(x.box);
+}
+
+template<typename T>
+cuda_fn bool entire(mc<T> x)
+{
+    return entire(x.box);
+}
+
+template<typename T>
+cuda_fn bool contains(mc<T> x)
+{
+    return contains(x.box);
+}
+
+template<typename T>
+cuda_fn bool isfinite(mc<T> x)
+{
+    using std::isfinite;
+
+    return isfinite(cv(x)) && isfinite(cc(x)) && isfinite(x.box);
+}
+
+template<typename T>
+cuda_fn mc<T> isinf(mc<T> x)
+{
+    using std::isinf;
+
+    return isinf(cv(x)) || isinf(cc(x)) || isinf(x.box);
+}
+
+template<typename T>
+cuda_fn bool isnormal(mc<T> x)
+{
+    using std::isfinite;
+
+    return isfinite(cv(x)) && isfinite(cc(x)) && isnormal(x.box);
+}
+
+template<typename T>
+cuda_fn bool isnan(mc<T> x)
+{
+    using std::isnan;
+
+    return isnan(cv(x)) || isnan(cc(x)) || isnan(x.box);
+}
+
+template<typename T>
+cuda_fn bool is_singleton(mc<T> x)
+{
+    return inf(x) == cv(x) && cv(x) == cc(x) && cc(x) == sup(x);
+}
+
 #undef cuda_fn
 
 } // namespace cu
