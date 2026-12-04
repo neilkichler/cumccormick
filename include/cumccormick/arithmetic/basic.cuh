@@ -1774,6 +1774,15 @@ cuda_fn T width(mc<T> x)
 }
 
 template<typename T>
+cuda_fn T dist(mc<T> a, mc<T> b)
+{
+    using std::abs, std::max;
+
+    return max(max(abs(inf(a) - inf(b)), abs(cv(a) - cv(b))),
+               max(abs(cc(a) - cc(b)), abs(sup(a) - sup(b))));
+}
+
+template<typename T>
 cuda_fn mc<T> hull(mc<T> a, mc<T> b)
 {
     return { { .cv  = min(a, b).cv,
